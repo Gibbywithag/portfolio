@@ -3,7 +3,11 @@
   const viewport=root.querySelector('.stage-viewport'),slider=root.querySelector('input');
   const video=document.createElement('video');
   video.className='stage-film';video.muted=true;video.playsInline=true;video.preload='auto';
-  video.poster='assets/workspace-poster.jpg';video.src='assets/workspace-film.mp4';
+  video.poster='assets/workspace-poster.jpg';
+  // Buffer this small film locally so seeking works even when the CDN ignores Range.
+  let filmUrl=null;
+  fetch('assets/workspace-film.mp4').then(response=>{if(!response.ok)throw new Error('Film unavailable');return response.blob();}).then(blob=>{filmUrl=URL.createObjectURL(blob);video.src=filmUrl;}).catch(()=>{root.querySelector('.stage-meta p').textContent='Preview unavailable. Explore the projects below.';slider.disabled=true;});
+  addEventListener('pagehide',event=>{if(!event.persisted&&filmUrl)URL.revokeObjectURL(filmUrl);});
   video.setAttribute('aria-label','Project screens assembling into a floating workspace');
   viewport.replaceChildren(video);viewport.removeAttribute('aria-hidden');
   const heading=root.querySelector('h2'),description=root.querySelector('.stage-meta p'),counter=root.querySelector('.stage-counter');
