@@ -1,11 +1,9 @@
-# Portfolio (previous version)
+# Portfolio
 
-The earlier version of my personal portfolio site, built as static HTML and
-served from GitHub Pages.
+My personal portfolio site: the AI tools, apps and automations I've built, with screenshots and a write-up for each project.
 
-### ➡️ Current portfolio: **https://gilbran-laureano.pages.dev**
+### Live site: **https://gibbywithag.github.io/portfolio**
 
-This repo is kept for history. For current work, see the site above or the
-pinned repositories on [my profile](https://github.com/Gibbywithag).
+Plain HTML, CSS and JavaScript with Three.js and GSAP for the motion, served from GitHub Pages. No build step.
 
-**Stack:** HTML, CSS, JavaScript · GitHub Pages
+For the code behind each project, see the pinned repositories on [my profile](https://github.com/Gibbywithag).
